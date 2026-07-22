@@ -1,0 +1,36 @@
+/**
+ * Problem: Detect Cycle
+ * Pattern: 05_Fast_Slow_Pointers
+ * 
+ * Approach:
+ * Floyd's Cycle Detection. If slow and fast pointers meet, cycle exists.
+ * 
+ * Time Complexity: O(N)
+ * Space Complexity: O(1)
+ */
+
+#include <iostream>
+using namespace std;
+
+// Definition for singly-linked list.
+struct ListNode {
+    int val;
+    ListNode *next;
+    ListNode() : val(0), next(nullptr) {}
+    ListNode(int x) : val(x), next(nullptr) {}
+    ListNode(int x, ListNode *next) : val(x), next(next) {}
+};
+
+class Solution {
+public:
+    bool hasCycle(ListNode *head) {
+        ListNode* slow = head;
+        ListNode* fast = head;
+        while (fast != nullptr && fast->next != nullptr) {
+            slow = slow->next;
+            fast = fast->next->next;
+            if (slow == fast) return true;
+        }
+        return false;
+    }
+};
